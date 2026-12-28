@@ -1498,5 +1498,42 @@ window.IANA_PORTS={"1": {"n": "tcpmux", "p": "TCP/UDP", "d": "TCP Port Service M
   obs.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+<section id="all-ports" style="max-width:1100px;margin:40px auto;padding:0 16px 60px">
+<h2 style="text-align:center">כל 6,056 הפורטים הרשומים</h2>
+<p style="text-align:center;opacity:.85">כל פורט רשום במאגר IANA עם הסבר בעברית. חפש לפי מספר, שם שירות או תיאור.</p>
+<input id="allPortsSearch" type="search" placeholder="חיפוש בכל הפורטים..." style="width:100%;padding:14px;border-radius:12px;border:1px solid #0ea5e9;background:rgba(14,165,233,.08);color:inherit;font-size:1rem">
+<p id="allPortsCount" style="opacity:.8"></p>
+<div id="allPortsList"></div>
+<button id="allPortsMore" style="display:block;margin:20px auto;padding:12px 28px;border-radius:12px;border:1px solid #0ea5e9;background:rgba(14,165,233,.15);color:inherit;cursor:pointer">הצג עוד</button>
+</section>
+<script>
+(function(){
+ const data=window.IANA_PORTS||{};
+ const keys=Object.keys(data).sort((a,b)=>a-b);
+ let shown=100, filtered=keys;
+ const list=document.getElementById('allPortsList'),count=document.getElementById('allPortsCount'),search=document.getElementById('allPortsSearch'),more=document.getElementById('allPortsMore');
+ function range(p){return p<=1023?'טווח הפורטים המוכרים (0–1,023)':p<=49151?'טווח הפורטים הרשומים (1,024–49,151)':'טווח הפורטים הדינמיים (49,152–65,535)';}
+ function explain(p,i){
+   return 'פורט '+p+' מוקצה לשירות '+(i.n||'ללא שם רשמי')+' בפרוטוקול '+(i.p||'לא צוין')+'. '+
+   'התיאור הרשמי של השירות הוא: '+i.d+'. '+
+   'הפורט שייך ל'+range(+p)+'. '+
+   'כשאתה רואה תעבורה בפורט הזה, בדרך כלל מדובר בשירות הזה או באפליקציה שמשתמשת בו. '+
+   'מבחינת אבטחה: אם הפורט פתוח לאינטרנט בלי צורך, כדאי לסגור אותו בפיירוול ולוודא שהשירות מעודכן ומוגן בסיסמה חזקה.';
+ }
+ function render(){
+   count.textContent='מציג '+Math.min(shown,filtered.length)+' מתוך '+filtered.length+' פורטים';
+   list.innerHTML=filtered.slice(0,shown).map(k=>{const i=data[k];
+     return '<details style="border:1px solid rgba(14,165,233,.35);border-radius:12px;padding:12px 16px;margin:8px 0;background:rgba(14,165,233,.05)">'+
+     '<summary style="cursor:pointer"><b>'+k+'</b> · <span dir="ltr">'+(i.n||'-')+'</span> · <span dir="ltr">'+(i.p||'-')+'</span> — <span dir="ltr">'+i.d+'</span></summary>'+
+     '<p style="line-height:1.8">'+explain(k,i)+'</p></details>';}).join('');
+   more.style.display=shown<filtered.length?'block':'none';
+ }
+ search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();shown=100;
+   filtered=q?keys.filter(k=>k.includes(q)||(data[k].n||'').toLowerCase().includes(q)||data[k].d.toLowerCase().includes(q)):keys;render();});
+ more.addEventListener('click',()=>{shown+=200;render();});
+ render();
+})();
+</script>
 </body>
 </html>
