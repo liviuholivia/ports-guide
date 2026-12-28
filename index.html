@@ -1913,5 +1913,24 @@ render();
 })();
 
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script></body>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script><button id="a11yBtn" aria-label="נגישות" style="position:fixed;top:18px;right:18px;width:54px;height:54px;border-radius:50%;background:#0ea5e9;color:#fff;font-size:26px;border:none;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45);z-index:9999">♿</button>
+<div id="a11yPanel" role="dialog" aria-label="הגדרות נגישות" hidden style="position:fixed;top:84px;right:18px;background:#0b1e3a;color:#e6f4ff;border:1px solid #0ea5e9;border-radius:16px;padding:18px;z-index:9999;width:240px">
+<b>נגישות</b>
+<button onclick="a11y('font',1)" style="display:block;width:100%;margin:10px 0;padding:10px;border-radius:10px">הגדלת טקסט</button>
+<button onclick="a11y('font',-1)" style="display:block;width:100%;margin:10px 0;padding:10px;border-radius:10px">הקטנת טקסט</button>
+<button onclick="a11y('contrast')" style="display:block;width:100%;margin:10px 0;padding:10px;border-radius:10px">ניגודיות גבוהה</button>
+<button onclick="a11y('links')" style="display:block;width:100%;margin:10px 0;padding:10px;border-radius:10px">הדגשת קישורים</button>
+<button onclick="a11y('reset')" style="display:block;width:100%;margin:10px 0;padding:10px;border-radius:10px">איפוס</button>
+</div>
+<script>
+let fs=100;
+document.getElementById('a11yBtn').onclick=()=>{const p=document.getElementById('a11yPanel');p.hidden=!p.hidden;};
+function a11y(t,v){
+ if(t==='font'){fs=Math.min(160,Math.max(80,fs+v*10));document.documentElement.style.fontSize=fs+'%';}
+ if(t==='contrast'){document.body.style.filter=document.body.style.filter?'':'contrast(1.4) brightness(1.1)';}
+ if(t==='links'){document.querySelectorAll('a').forEach(a=>a.style.outline=a.style.outline?'':'3px solid #facc15');}
+ if(t==='reset'){fs=100;document.documentElement.style.fontSize='';document.body.style.filter='';document.querySelectorAll('a').forEach(a=>a.style.outline='');}
+}
+</script>
+</body>
 </html>
