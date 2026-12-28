@@ -34,6 +34,8 @@
 
   /* ---------- hero ---------- */
   header{ padding:34px 0 8px; }
+  .top-credit{ direction:ltr; text-align:right; font-family:"JetBrains Mono",monospace; color:var(--muted); font-size:.88rem; font-weight:700; letter-spacing:.01em; margin-bottom:14px; }
+  .top-credit b{ color:var(--teal); font-weight:800; }
   .kicker{ color:var(--teal); font-weight:700; font-size:.9rem; letter-spacing:.02em; }
   h1{ margin:6px 0 8px; font-size:clamp(2.1rem,6vw,3.4rem); font-weight:900; line-height:1.08; }
   h1 .grad{ background:linear-gradient(90deg,var(--cyan),var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent; }
@@ -186,6 +188,7 @@
 <body>
 <div class="wrap">
   <header>
+    <div class="top-credit" dir="ltr" lang="en">Created by <b>Liviu Holivia</b></div>
     <div class="kicker">רשתות · תקשורת · אבטחה</div>
     <h1>מדריך <span class="grad">הפורטים</span></h1>
     <p class="lede">פורט הוא כמו <b>מספר דירה</b> בתוך מחשב: כתובת ה־IP מביאה אותך לבניין, והפורט אומר לאיזה שירות בדיוק נכנסים. לחצו על כל פורט ותקבלו הסבר פשוט — מה הוא עושה, מתי פוגשים אותו בשטח, וממה להיזהר. אפשר גם לבדוק כל מספר פורט מ־0 עד 65,535.</p>
