@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>מדריך פורטים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --bg:#06121f; --bg2:#0a1d33; --card:#0c2239; --card2:#0f2a47;
+    --line:rgba(56,189,248,.16); --line2:rgba(45,212,191,.35);
+    --ink:#eaf6ff; --muted:#9db8cc; --faint:#6d8aa3;
+    --teal:#2dd4bf; --cyan:#38bdf8; --amber:#fbbf24; --red:#fb7185;
+    --radius:18px;
+  }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:
+      radial-gradient(900px 480px at 85% -10%, rgba(45,212,191,.14), transparent 60%),
+      radial-gradient(800px 500px at 0% 0%, rgba(56,189,248,.12), transparent 55%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 420px);
+    color:var(--ink); font-family:"Heebo", system-ui, sans-serif;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 18px; }
+  .mono{ font-family:"JetBrains Mono", monospace; direction:ltr; unicode-bidi:embed; }
+
+  /* ---------- hero ---------- */
+  header{ padding:34px 0 8px; }
+  .kicker{ color:var(--teal); font-weight:700; font-size:.9rem; letter-spacing:.02em; }
+  h1{ margin:6px 0 8px; font-size:clamp(2.1rem,6vw,3.4rem); font-weight:900; line-height:1.08; }
+  h1 .grad{ background:linear-gradient(90deg,var(--cyan),var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lede{ color:var(--muted); font-size:1.06rem; line-height:1.65; max-width:640px; margin:0; }
+  .lede b{ color:var(--ink); }
+  .stats{ display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 6px; }
+  .stat{ background:rgba(12,34,57,.75); border:1px solid var(--line); border-radius:14px; padding:10px 16px; min-width:118px; }
+  .stat .num{ font-family:"JetBrains Mono",monospace; direction:ltr; font-size:1.45rem; font-weight:800; color:var(--teal); line-height:1.1; text-align:right; }
+  .stat .lbl{ color:var(--muted); font-size:.85rem; }
+
+  /* ---------- ranges ---------- */
+  .ranges{ margin:26px 0 8px; background:rgba(12,34,57,.6); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
+  .ranges h2{ margin:0 0 4px; font-size:1.25rem; font-weight:800; }
+  .ranges p{ margin:0 0 16px; color:var(--muted); line-height:1.6; }
+  .bar{ display:flex; direction:ltr; height:14px; border-radius:99px; overflow:hidden; margin-bottom:16px; border:1px solid var(--line); }
+  .bar div:nth-child(1){ background:linear-gradient(90deg,#0ea5e9,#38bdf8); flex:0 0 12%; }
+  .bar div:nth-child(2){ background:linear-gradient(90deg,#14b8a6,#2dd4bf); flex:0 0 62%; }
+  .bar div:nth-child(3){ background:#1e3a56; flex:1; }
+  .range-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .range{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .range .rnum{ font-family:"JetBrains Mono",monospace; direction:ltr; text-align:right; font-weight:800; font-size:1.05rem; }
+  .range:nth-child(1) .rnum{ color:var(--cyan); }
+  .range:nth-child(2) .rnum{ color:var(--teal); }
+  .range:nth-child(3) .rnum{ color:var(--muted); }
+  .range h3{ margin:4px 0 4px; font-size:1rem; font-weight:700; }
+  .range p{ margin:0; font-size:.92rem; line-height:1.55; }
+
+  /* ---------- search + filters ---------- */
+  .toolbar{ position:sticky; top:0; z-index:20; margin:26px -18px 0; padding:14px 18px 12px;
+    background:linear-gradient(180deg, rgba(6,18,31,.97), rgba(6,18,31,.92)); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line); }
+  .search{ position:relative; }
+  .search svg{ position:absolute; right:14px; top:50%; transform:translateY(-50%); width:20px; height:20px; stroke:var(--faint); pointer-events:none; }
+  .search input{ width:100%; min-height:52px; border-radius:14px; border:1px solid var(--line);
+    background:var(--card); color:var(--ink); font-family:inherit; font-size:1.05rem; padding:12px 46px 12px 16px; outline:none; }
+  .search input::placeholder{ color:var(--faint); }
+  .search input:focus{ border-color:var(--line2); box-shadow:0 0 0 3px rgba(45,212,191,.15); }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .chip{ min-height:44px; padding:8px 16px; border-radius:99px; border:1px solid var(--line);
+    background:transparent; color:var(--muted); font-family:inherit; font-size:.95rem; font-weight:600; cursor:pointer; transition:.15s; }
+  .chip:hover{ color:var(--ink); border-color:var(--line2); }
+  .chip.on{ background:linear-gradient(90deg, rgba(56,189,248,.22), rgba(45,212,191,.22)); color:var(--ink); border-color:var(--teal); }
+  .count{ color:var(--faint); font-size:.9rem; margin:14px 2px 0; }
+
+  /* ---------- cards ---------- */
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px; padding:16px 0 10px; }
+  .card{ text-align:right; width:100%; cursor:pointer; font-family:inherit; color:var(--ink);
+    background:linear-gradient(160deg, var(--card2), var(--card)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px; transition:transform .15s, border-color .15s, box-shadow .15s; }
+  .card:hover, .card:focus-visible{ border-color:var(--line2); transform:translateY(-3px); box-shadow:0 14px 30px rgba(0,0,0,.35); outline:none; }
+  .card:active{ transform:translateY(-1px) scale(.99); }
+  .card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .port-num{ font-family:"JetBrains Mono",monospace; direction:ltr; font-size:2rem; font-weight:800; line-height:1;
+    background:linear-gradient(90deg,var(--cyan),var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .badges{ display:flex; flex-direction:column; align-items:flex-end; gap:5px; }
+  .badge{ font-size:.72rem; font-weight:700; padding:3px 9px; border-radius:99px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+  .badge.proto{ font-family:"JetBrains Mono",monospace; direction:ltr; color:var(--cyan); border-color:rgba(56,189,248,.4); }
+  .badge.must{ color:#0a1d33; background:var(--amber); border-color:var(--amber); }
+  .card h3{ margin:12px 0 2px; font-size:1.12rem; font-weight:800; }
+  .card h3 .en{ font-family:"JetBrains Mono",monospace; direction:ltr; unicode-bidi:embed; font-size:.95rem; color:var(--teal); font-weight:700; }
+  .card .cat{ color:var(--faint); font-size:.85rem; font-weight:600; }
+  .card p{ margin:8px 0 0; color:var(--muted); line-height:1.55; font-size:.96rem; }
+  .card .more{ margin-top:14px; color:var(--teal); font-weight:700; font-size:.92rem; display:flex; align-items:center; gap:6px; }
+  .empty{ text-align:center; color:var(--muted); padding:48px 16px; font-size:1.05rem; line-height:1.7; }
+  .empty b{ color:var(--ink); }
+
+  /* ---------- detail sheet ---------- */
+  .backdrop{ position:fixed; inset:0; background:rgba(3,10,18,.72); backdrop-filter:blur(4px);
+    opacity:0; pointer-events:none; transition:opacity .2s; z-index:40; }
+  .backdrop.open{ opacity:1; pointer-events:auto; }
+  .sheet{ position:fixed; z-index:41; inset-inline:0; bottom:0; margin:0 auto; max-width:760px;
+    max-height:92dvh; overflow-y:auto; background:linear-gradient(180deg,#0e2a47,#0a1f36);
+    border:1px solid var(--line2); border-bottom:none; border-radius:24px 24px 0 0;
+    padding:14px 22px calc(26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translateY(105%); transition:transform .28s cubic-bezier(.32,.72,.24,1); }
+  .sheet.open{ transform:translateY(0); }
+  @media (min-width:760px){
+    .sheet{ bottom:24px; border-radius:24px; border-bottom:1px solid var(--line2); }
+  }
+  .grab{ width:44px; height:5px; border-radius:99px; background:rgba(157,184,204,.4); margin:0 auto 14px; }
+  .sheet-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; }
+  .sheet .port-num{ font-size:3.2rem; }
+  .sheet h2{ margin:8px 0 2px; font-size:1.5rem; font-weight:900; }
+  .sheet h2 .en{ font-family:"JetBrains Mono",monospace; direction:ltr; unicode-bidi:embed; color:var(--teal); font-size:1.15rem; }
+  .sheet .sub{ color:var(--muted); font-weight:600; }
+  .close{ flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:1px solid var(--line);
+    background:rgba(255,255,255,.04); color:var(--ink); font-size:1.15rem; cursor:pointer; line-height:1; }
+  .close:hover{ border-color:var(--line2); }
+  .meta{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
+  .meta .badge{ font-size:.85rem; padding:6px 13px; }
+  .sec{ margin-top:20px; }
+  .sec h4{ margin:0 0 6px; font-size:.95rem; font-weight:800; color:var(--teal); display:flex; align-items:center; gap:8px; }
+  .sec h4::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .sec p{ margin:0; color:#d7e9f5; line-height:1.75; font-size:1.02rem; }
+  .sec.warn{ background:rgba(251,191,36,.07); border:1px solid rgba(251,191,36,.28); border-radius:14px; padding:14px 16px; }
+  .sec.warn h4{ color:var(--amber); }
+  .sec.warn h4::after{ display:none; }
+  .sec.field{ background:rgba(45,212,191,.06); border:1px solid rgba(45,212,191,.22); border-radius:14px; padding:14px 16px; }
+  .sec.field h4::after{ display:none; }
+  .nav-row{ display:flex; gap:10px; margin-top:26px; }
+  .nav-btn{ flex:1; min-height:52px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.03);
+    color:var(--ink); font-family:inherit; font-size:.98rem; font-weight:700; cursor:pointer; padding:10px 12px; }
+  .nav-btn:hover{ border-color:var(--line2); }
+  .nav-btn .mono{ color:var(--teal); }
+  .nav-btn:disabled{ opacity:.35; cursor:default; }
+
+  footer{ text-align:center; padding:36px 0 40px; color:var(--faint); font-size:.95rem; line-height:1.8; }
+  footer .credit{ direction:ltr; font-family:"JetBrains Mono",monospace; color:var(--muted); font-weight:700; }
+
+  @media (max-width:640px){
+    .range-grid{ grid-template-columns:1fr; }
+    .grid{ grid-template-columns:1fr 1fr; gap:10px; }
+    .card{ padding:14px; }
+    .port-num{ font-size:1.55rem; }
+    .card h3{ font-size:1rem; }
+    .card p{ font-size:.88rem; }
+    .badge.must{ display:none; }
+    .stat{ min-width:calc(33% - 8px); flex:1; padding:10px 12px; }
+    .stat .num{ font-size:1.15rem; }
+  }
+  @media (max-width:380px){ .grid{ grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">רשתות · תקשורת · אבטחה</div>
+    <h1>מדריך <span class="grad">הפורטים</span></h1>
+    <p class="lede">פורט הוא כמו <b>מספר דירה</b> בתוך מחשב: כתובת ה־IP מביאה אותך לבניין, והפורט אומר לאיזה שירות בדיוק נכנסים. לחצו על כל פורט ותקבלו הסבר פשוט — מה הוא עושה, מתי פוגשים אותו בשטח, וממה להיזהר.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">65,535</div><div class="lbl">פורטים בסך הכול</div></div>
+      <div class="stat"><div class="num" id="statCount">36</div><div class="lbl">פורטים במדריך</div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl">טווחי פורטים</div></div>
+    </div>
+  </header>
+
+  <section class="ranges" aria-label="טווחי הפורטים">
+    <h2>שלושת הטווחים</h2>
+    <p>יש 65,535 פורטים שמישים (1 עד 65,535). פורט 0 שמור ולא משתמשים בו בפועל. הטווחים מחלקים אותם לפי תפקיד:</p>
+    <div class="bar" aria-hidden="true"><div></div><div></div><div></div></div>
+    <div class="range-grid">
+      <div class="range">
+        <div class="rnum">0 – 1,023</div>
+        <h3>פורטים מוכרים</h3>
+        <p>Well-Known Ports — השירותים הוותיקים והחשובים: אתרים, מייל, DNS. רוב המדריך הזה גר כאן.</p>
+      </div>
+      <div class="range">
+        <div class="rnum">1,024 – 49,151</div>
+        <h3>פורטים רשומים</h3>
+        <p>Registered Ports — אפליקציות ותוכנות ספציפיות, כמו RDP, MySQL ו־OpenVPN.</p>
+      </div>
+      <div class="range">
+        <div class="rnum">49,152 – 65,535</div>
+        <h3>פורטים דינמיים</h3>
+        <p>Dynamic Ports — המחשב שלכם בוחר מהם מספר זמני בכל פעם שהוא מתחבר החוצה לשירות.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="search" type="search" inputmode="search" placeholder="חיפוש לפי מספר או שם — למשל 443 או DNS" aria-label="חיפוש פורט">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="סינון לפי קטגוריה"></div>
+  </div>
+
+  <p class="count" id="count"></p>
+  <main class="grid" id="grid"></main>
+  <div class="empty" id="empty" hidden>
+    לא נמצא פורט כזה במדריך.<br>
+    נסו מספר אחר, או חפשו לפי שם שירות כמו <b>SSH</b>, <b>מייל</b> או <b>VPN</b>.
+  </div>
+
+  <footer>
+    <div class="credit">Created by Liviu Holivia</div>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <div>
+      <div class="port-num" id="sheetNum"></div>
+      <h2 id="sheetTitle"></h2>
+      <div class="sub" id="sheetSub"></div>
+    </div>
+    <button class="close" id="closeBtn" aria-label="סגירה">✕</button>
+  </div>
+  <div class="meta" id="sheetMeta"></div>
+  <div class="sec"><h4>מה זה?</h4><p id="sheetWhat"></p></div>
+  <div class="sec"><h4>למה משתמשים בזה?</h4><p id="sheetUse"></p></div>
+  <div class="sec field"><h4>דוגמה מהשטח</h4><p id="sheetEx"></p></div>
+  <div class="sec warn"><h4>הערת אבטחה</h4><p id="sheetSec"></p></div>
+  <div class="nav-row">
+    <button class="nav-btn" id="prevBtn"></button>
+    <button class="nav-btn" id="nextBtn"></button>
+  </div>
+</section>
+
+<script>
+var CATS = {
+  web:   "אתרים",
+  mail:  "דואר",
+  remote:"גישה מרחוק",
+  infra: "רשת ותשתית",
+  vpn:   "VPN ואבטחה",
+  data:  "קבצים ונתונים",
+  voice: "קול"
+};
+
+/* p=מספר, n=שם עברי, en=שם שירות, proto, cat, must=חובה להכיר,
+   short=שורת כרטיס, what/use/ex/sec = ההסבר המלא */
+var PORTS = [
+{p:20,n:"העברת נתוני קבצים",en:"FTP-DATA",proto:"TCP",cat:"data",must:false,
+ short:"הערוץ שדרכו עוברים הקבצים עצמם ב־FTP.",
+ what:"בפרוטוקול FTP יש שני ערוצים: אחד לפקודות ואחד לנתונים. פורט 20 הוא ערוץ הנתונים — דרכו זורם תוכן הקבצים שמורידים או מעלים.",
+ use:"העלאת קבצים לשרתים ישנים, עדכון אתרים בשרתי אחסון ותיקים, והעברת קבצים במערכות לגאסי שעדיין רצות על FTP.",
+ ex:"לקוח מעלה קובץ לאתר שלו בתוכנת FileZilla: החיבור נפתח בפורט 21, אבל הקובץ עצמו עובר בפורט 20. אם ההתחברות עובדת וההעברה נתקעת — כמעט תמיד הבעיה בערוץ הנתונים ובפיירוול.",
+ sec:"FTP שולח הכול בטקסט גלוי, כולל שם משתמש וסיסמה. היום מעדיפים SFTP (פורט 22) או FTPS מוצפן."},
+{p:21,n:"העברת קבצים",en:"FTP",proto:"TCP",cat:"data",must:true,
+ short:"הערוץ הראשי של FTP — התחברות ופקודות.",
+ what:"FTP הוא הפרוטוקול הקלאסי להעברת קבצים בין מחשבים. פורט 21 הוא ערוץ הבקרה: כאן מתחברים, רואים רשימת קבצים ושולחים פקודות כמו «תעלה» ו«תוריד».",
+ use:"ניהול קבצים בשרתי אחסון, העלאת אתרים, גיבויים ישנים וציוד רשת שמקבל עדכוני קושחה דרך FTP.",
+ ex:"בביקורת רשת אצל לקוח רואים בפיירוול חיבורים יוצאים ל־21 — כנראה מישהו מעלה קבצים לשרת חיצוני. שווה לבדוק שזה לגיטימי ולא הדלפת מידע.",
+ sec:"אין הצפנה בכלל: סיסמאות וקבצים עוברים גלויים. אם חייבים FTP — רק בתוך VPN. אחרת עוברים ל־SFTP."},
+{p:22,n:"גישה מאובטחת מרחוק",en:"SSH",proto:"TCP",cat:"remote",must:true,
+ short:"הדרך המאובטחת לנהל שרתים וציוד רשת מרחוק.",
+ what:"SSH נותן שליטה מלאה מרחוק דרך שורת פקודה, כשהכול מוצפן. הוא החליף את Telnet הישן, ומשמש גם להעברת קבצים מאובטחת (SFTP/SCP) ולמנהרות.",
+ use:"ניהול שרתי לינוקס, ראוטרים, סוויצ'ים ופיירוולים. כל איש רשת חי על הפורט הזה.",
+ ex:"לקוח מתלונן שהסוויץ' לא מגיב. מתחברים אליו ב־SSH מהמשרד, בודקים לוגים וממשקים, ומתקנים בלי לנסוע לאתר.",
+ sec:"פורט 22 פתוח לאינטרנט הוא מגנט לניסיונות פריצה. מגבילים לכתובות מוכרות, משתמשים במפתחות במקום סיסמאות, וסוגרים למי שלא צריך."},
+{p:23,n:"גישה מרחוק ישנה",en:"Telnet",proto:"TCP",cat:"remote",must:true,
+ short:"הסבא של SSH — ניהול מרחוק בלי שום הצפנה.",
+ what:"Telnet נותן שורת פקודה מרחוק, אבל כל מה שעובר — כולל הסיסמה — נשלח בטקסט גלוי שכל אחד בדרך יכול לקרוא.",
+ use:"היום כמעט רק ציוד ישן מאוד שעוד לא תומך ב־SSH, או בדיקות מהירות אם פורט פתוח (telnet לכתובת ופורט).",
+ ex:"טכנאי בודק אם שרת מייל עונה: מריץ telnet לשרת בפורט 25 ורואה אם מתקבלת ברכת SMTP. ככה מאבחנים בלי תוכנות מיוחדות.",
+ sec:"אסור להשאיר Telnet פתוח, בטח לא לאינטרנט. אם רואים 23 פתוח בסריקה — זו נורת אזהרה שצריך לטפל בה מיד."},
+{p:25,n:"שליחת מייל בין שרתים",en:"SMTP",proto:"TCP",cat:"mail",must:true,
+ short:"הפורט שדרכו שרתים מעבירים מיילים אחד לשני.",
+ what:"SMTP הוא פרוטוקול שליחת הדואר. פורט 25 מיועד בעיקר לתקשורת בין שרתי מייל: השרת של השולח מעביר את ההודעה לשרת של המקבל.",
+ use:"העברת מיילים בין ארגונים וספקים. תוכנות מייל של משתמשים אמורות להשתמש בפורט 587 במקום.",
+ ex:"לקוח אומר «מיילים לא יוצאים». בודקים אם ספק האינטרנט חוסם את 25 — ספקים רבים חוסמים אותו ללקוחות פרטיים כדי למנוע ספאם ממחשבים נגועים.",
+ sec:"שרת שמקבל ושולח ב־25 בלי בקרה הופך למכונת ספאם (Open Relay). מגדירים SPF, DKIM ו־DMARC ומגבילים מי רשאי לשלוח."},
+{p:53,n:"תרגום שמות לכתובות",en:"DNS",proto:"UDP / TCP",cat:"infra",must:true,
+ short:"ספר הטלפונים של האינטרנט — שם אתר הופך לכתובת IP.",
+ what:"DNS מתרגם שמות כמו google.com לכתובות IP שהמחשב מבין. רוב השאילתות רצות ב־UDP כי הן קצרות ומהירות; TCP נכנס לתמונה כשהתשובה ארוכה או בהעברת אזורים בין שרתים.",
+ use:"כל גלישה, כל מייל, כמעט כל חיבור מתחיל בשאילתת DNS. בלי 53 — «האינטרנט לא עובד» גם כשהקו תקין.",
+ ex:"לקוח: «יש אינטרנט אבל שום אתר לא נפתח». פינג ל־8.8.8.8 עובד, פינג לשם אתר נכשל — זו בעיית DNS קלאסית. מחליפים שרת DNS ובודקים שוב.",
+ sec:"DNS לא מוצפן מאפשר מעקב והפניה לאתרים מזויפים. DNS over HTTPS/TLS מצפין את השאילתות, ו־DNSSEC מוודא שהתשובות אמיתיות."},
+{p:67,n:"חלוקת כתובות IP — שרת",en:"DHCP Server",proto:"UDP",cat:"infra",must:true,
+ short:"השרת שמחלק כתובות IP למכשירים ברשת.",
+ what:"DHCP מחלק אוטומטית כתובת IP, שער ברירת מחדל ושרת DNS לכל מכשיר שמתחבר. פורט 67 הוא הצד של השרת שמקשיב לבקשות.",
+ use:"בכל רשת ביתית וארגונית: הראוטר או שרת ייעודי מחלק כתובות למחשבים, טלפונים ומדפסות בלי הגדרה ידנית.",
+ ex:"מחשב חדש במשרד מקבל כתובת 169.254.x.x — סימן שלא הגיע לשרת DHCP. בודקים כבל, סוויץ' ואם שירות ה־DHCP בראוטר בכלל רץ.",
+ sec:"שרת DHCP מזויף (Rogue DHCP) יכול לחלק כתובות עם שער משלו ולחטוף את כל התנועה. בסוויצ'ים מנוהלים מפעילים DHCP Snooping."},
+{p:68,n:"חלוקת כתובות IP — לקוח",en:"DHCP Client",proto:"UDP",cat:"infra",must:false,
+ short:"הצד של המכשיר שמבקש כתובת IP.",
+ what:"כשמכשיר מתחבר לרשת ואין לו כתובת, הוא צועק לכולם «מי יכול לתת לי IP?». פורט 68 הוא הפורט שהלקוח מקשיב בו לתשובת השרת.",
+ use:"כל מחשב, טלפון או מדפסת שמקבלים כתובת אוטומטית עובדים מול הפורט הזה בתחילת החיבור ובחידוש החכירה.",
+ ex:"טכנאי רואה בתפיסת תנועה בקשות DHCP חוזרות בלי תשובה — המכשיר צועק אבל השרת לא עונה. הבעיה כנראה בשרת או ב־VLAN הלא נכון.",
+ sec:"הפרוטוקול לא מאמת מי השרת, לכן קל לזייף אותו. ההגנה נמצאת בסוויץ' (DHCP Snooping) ולא במכשיר עצמו."},
+{p:69,n:"העברת קבצים פשוטה",en:"TFTP",proto:"UDP",cat:"data",must:false,
+ short:"FTP בלי סיבוכים — לקבצים קטנים וציוד רשת.",
+ what:"TFTP הוא גרסה מינימליסטית של FTP: בלי שם משתמש, בלי סיסמה, בלי רשימת קבצים. רק «תן לי את הקובץ הזה» או «קח את הקובץ הזה», על גבי UDP.",
+ use:"עדכון קושחה לראוטרים וסוויצ'ים, גיבוי הגדרות ציוד, והפעלת מחשבים מהרשת (PXE) במשרדים.",
+ ex:"לפני שינוי גדול בסוויץ', מגבים את ההגדרות לשרת TFTP פנימי. אם משהו משתבש — משחזרים מהקובץ תוך דקות.",
+ sec:"אין שום אימות או הצפנה. TFTP פתוח לאינטרנט הוא דלת פתוחה לקבצי הגדרות. משאירים אותו רק בתוך הרשת הפנימית."},
+{p:80,n:"אתרים לא מוצפנים",en:"HTTP",proto:"TCP",cat:"web",must:true,
+ short:"הפורט המקורי של אתרי אינטרנט — בלי הצפנה.",
+ what:"HTTP הוא הפרוטוקול שמביא דפי אינטרנט לדפדפן. פורט 80 הוא ברירת המחדל כשכותבים כתובת בלי https. הכול עובר בטקסט גלוי.",
+ use:"אתרים ישנים, הפניות ל־HTTPS, וממשקי ניהול של ציוד פנימי כמו ראוטרים ומדפסות.",
+ ex:"נכנסים לממשק הראוטר בכתובת 192.168.1.1 — זה HTTP בפורט 80. הדפדפן מזהיר «לא מאובטח» כי הסיסמה עוברת גלויה ברשת המקומית.",
+ sec:"כל מה שעובר ב־80 אפשר לקרוא ולשנות בדרך. אתר שמבקש סיסמה או פרטי תשלום חייב HTTPS. ב־80 משאירים רק הפניה ל־443."},
+{p:110,n:"קבלת מייל",en:"POP3",proto:"TCP",cat:"mail",must:false,
+ short:"מוריד מיילים מהשרת למחשב — הגישה הישנה.",
+ what:"POP3 מוריד את ההודעות מהשרת אל המחשב המקומי, ולרוב מוחק אותן מהשרת. פשוט, אבל המייל חי רק במכשיר אחד.",
+ use:"חשבונות מייל ישנים של ספקים, ומערכות שמורידות מייל לתוך תוכנה מקומית אחת.",
+ ex:"לקוחה מתלוננת שהמייל נעלם מהטלפון אחרי שפתחה אותו במחשב. הסיבה: המחשב מוריד ב־POP3 ומוחק מהשרת. הפתרון — לעבור ל־IMAP.",
+ sec:"POP3 רגיל שולח סיסמה גלויה. משתמשים בגרסה המוצפנת בפורט 995, או פשוט עוברים ל־IMAP מאובטח."},
+{p:123,n:"סנכרון זמן",en:"NTP",proto:"UDP",cat:"infra",must:false,
+ short:"שומר על השעונים של כל הציוד מסונכרנים.",
+ what:"NTP מסנכרן את השעון של מחשבים וציוד רשת מול שרתי זמן מדויקים. נשמע זניח, אבל בלי זמן נכון דברים נשברים בשקט.",
+ use:"שרתים, ראוטרים, מצלמות, מערכות טלפוניה — כולם צריכים שעון אחיד ללוגים, לתעודות אבטחה ולהתחברות לדומיין.",
+ ex:"משתמשים לא מצליחים להתחבר לדומיין. מתברר שהשעון בשרת סטה ב־10 דקות ו־Kerberos דוחה את ההתחברות. תיקון NTP פתר הכול.",
+ sec:"זמן מזויף יכול לשבור אימות ותעודות. מגבילים NTP לשרתי זמן מוכרים, ובארגונים מריצים שרת זמן פנימי אחד לכולם."},
+{p:143,n:"מייל מסונכרן",en:"IMAP",proto:"TCP",cat:"mail",must:true,
+ short:"המייל נשאר בשרת ומסונכרן בין כל המכשירים.",
+ what:"בניגוד ל־POP3, ב־IMAP ההודעות נשארות על השרת. מה שקוראים בטלפון מסומן כנקרא גם במחשב, והתיקיות זהות בכל מקום.",
+ use:"הדרך הסטנדרטית לחבר תוכנות מייל (Outlook, Thunderbird, אפליקציות) לתיבת דואר.",
+ ex:"לקוח מגדיר מייל בטלפון חדש ותוך דקה כל התיקיות מופיעות כמו במחשב — זה IMAP עושה את העבודה.",
+ sec:"143 רגיל לא מוצפן. תמיד מגדירים IMAP עם SSL/TLS בפורט 993, אחרת הסיסמה והמיילים עוברים גלויים."},
+{p:161,n:"ניטור ציוד רשת",en:"SNMP",proto:"UDP",cat:"infra",must:true,
+ short:"שואל ציוד רשת «מה שלומך?» — עומס, תקלות, תנועה.",
+ what:"SNMP מאפשר למערכת ניטור לשאול ראוטרים, סוויצ'ים ושרתים על מצבם: ניצול מעבד, תנועה בממשקים, טמפרטורה ותקלות.",
+ use:"מערכות ניטור בארגונים ובספקי תקשורת שעוקבות אחרי אלפי מכשירים ומתריעות לפני שלקוח מתקשר.",
+ ex:"מערכת הניטור מראה שקו של לקוח עסקי רווי ב־95% כל בוקר. עם הגרפים מ־SNMP קל להוכיח שצריך שדרוג רוחב פס.",
+ sec:"SNMPv1/v2 שולחים «סיסמה» (Community) גלויה, ולעיתים ברירת המחדל public נשארת פתוחה. עוברים ל־SNMPv3 מוצפן ומחליפים ברירות מחדל."},
+{p:162,n:"התראות מציוד רשת",en:"SNMP Trap",proto:"UDP",cat:"infra",must:false,
+ short:"הציוד עצמו שולח התראה כשמשהו קורה.",
+ what:"אם 161 הוא «מערכת הניטור שואלת», אז 162 הוא ההפך: המכשיר שולח הודעת Trap מיוזמתו כשממשק נופל, ספק כוח מת או טמפרטורה עולה.",
+ use:"התראות בזמן אמת למערכות ניטור, בלי לחכות לסבב השאלות הבא.",
+ ex:"סוויץ' בבניין לקוחות מאבד חשמל באחד מספקי הכוח ושולח Trap. צוות התפעול מקבל התראה ומטפל לפני שהציוד נופל לגמרי.",
+ sec:"Traps בגרסאות ישנות לא מאומתים — אפשר לזייף התראות. מגבילים מקורות מוכרים ומשתמשים ב־SNMPv3."},
+{p:179,n:"ניתוב בין ספקים",en:"BGP",proto:"TCP",cat:"infra",must:false,
+ short:"הפרוטוקול שמחבר את האינטרנט כולו יחד.",
+ what:"BGP הוא פרוטוקול הניתוב בין רשתות גדולות: ספקי אינטרנט, חברות ענק ומדינות מכריזים דרכו «הכתובות האלה אצלי, בואו דרכי».",
+ use:"חיבור ארגונים גדולים עם כתובות משלהם לאינטרנט, גיבוי בין שני ספקים, וחיבור בין מרכזי נתונים.",
+ ex:"חברה עם שני קווי אינטרנט מספקים שונים משתמשת ב־BGP: כשקו אחד נופל, התנועה עוברת אוטומטית לשני בלי שהמשתמשים מרגישים.",
+ sec:"הכרזת BGP שגויה או זדונית יכולה לחטוף תנועה של מדינה שלמה. לכן יש מנגנוני אימות כמו RPKI שמוודאים מי רשאי להכריז על מה."},
+{p:389,n:"ספריית משתמשים",en:"LDAP",proto:"TCP / UDP",cat:"vpn",must:false,
+ short:"שואל את שרת הזהויות «מי המשתמש הזה ומה מותר לו?».",
+ what:"LDAP הוא הדרך לשאול ספרייה מרכזית — כמו Active Directory — על משתמשים, קבוצות והרשאות. אפליקציות משתמשות בו כדי לאמת התחברות.",
+ use:"התחברות אחת לכל המערכות בארגון: מייל, VPN, אפליקציות פנימיות — כולם שואלים את אותה ספרייה.",
+ ex:"עובד חדש מקבל משתמש אחד בדומיין, ומיד יכול להתחבר למייל, ל־VPN ולמערכת ה־CRM. הכול עובר דרך LDAP.",
+ sec:"389 רגיל שולח סיסמאות גלויות. משתמשים ב־LDAPS המוצפן בפורט 636, ולא חושפים LDAP לאינטרנט בשום מצב."},
+{p:443,n:"אתרים מאובטחים",en:"HTTPS",proto:"TCP",cat:"web",must:true,
+ short:"הפורט של האינטרנט המודרני — מוצפן ומאומת.",
+ what:"HTTPS הוא HTTP בתוך הצפנת TLS. הדפדפן מוודא שהאתר הוא באמת מי שהוא טוען (תעודת אבטחה), וכל התוכן מוצפן בדרך.",
+ use:"כמעט כל אתר היום: בנקים, קניות, מייל, רשתות חברתיות. גם הרבה שירותי VPN וענן רצים על 443 כי הוא כמעט תמיד פתוח.",
+ ex:"לקוח לא מצליח להיכנס לאתר הבנק אבל אתרים אחרים עובדים. בודקים תעודה פגה, שעון מחשב שגוי, או פיירוול שחוסם — הכול סביב 443.",
+ sec:"המנעול בדפדפן אומר «מוצפן», לא «אמין». אתר פישינג יכול להיות עם HTTPS תקין לגמרי. בודקים גם את שם האתר עצמו."},
+{p:445,n:"שיתוף קבצים ומדפסות",en:"SMB",proto:"TCP",cat:"data",must:true,
+ short:"השיתופים של Windows — תיקיות ומדפסות ברשת.",
+ what:"SMB הוא הפרוטוקול מאחורי כונני רשת ותיקיות משותפות ב־Windows (כמו \\\\server\\shared). הוא גם משמש להדפסה ולהתחברות בין מחשבים בארגון.",
+ use:"שרתי קבצים במשרדים, גישה לתיקיות משותפות, מדפסות רשת וניהול מחשבים בדומיין.",
+ ex:"עובד אומר «הכונן המשותף נעלם». בודקים אם השרת עונה ב־445, אם השירות רץ, ואם הפיירוול המקומי לא חוסם.",
+ sec:"445 חשוף לאינטרנט הוא סכנה מפורסמת — כך התפשט WannaCry. חוסמים אותו בגבול הרשת תמיד, ומעדכנים Windows בזמן."},
+{p:465,n:"שליחת מייל מוצפנת",en:"SMTPS",proto:"TCP",cat:"mail",must:false,
+ short:"שליחת מייל מהתוכנה לשרת, עם הצפנה מהרגע הראשון.",
+ what:"465 הוא SMTP בתוך הצפנת TLS מהשנייה הראשונה. תוכנות מייל משתמשות בו (או ב־587) כדי לשלוח הודעות לשרת הדואר של הספק.",
+ use:"הגדרת שליחה ב־Outlook, Thunderbird ואפליקציות מייל מול שרתים כמו Gmail ושרתי ארגון.",
+ ex:"לקוח מקבל שגיאת שליחה אחרי החלפת ספק. מתברר שהתוכנה מוגדרת על 25 חסום. מעבירים ל־465 עם SSL והמייל יוצא.",
+ sec:"ההצפנה מגנה על הסיסמה והתוכן בדרך לשרת. עדיין צריך סיסמה חזקה ואימות דו־שלבי לחשבון עצמו."},
+{p:500,n:"הקמת VPN",en:"IKE / IPsec",proto:"UDP",cat:"vpn",must:true,
+ short:"המשא ומתן שמקים מנהרת VPN מסוג IPsec.",
+ what:"לפני שמנהרת IPsec מתחילה להעביר נתונים, שני הצדדים צריכים להסכים על הצפנה ומפתחות. השיחה הזו היא IKE, והיא רצה בפורט 500.",
+ use:"חיבור סניפים (Site-to-Site), VPN של לקוחות עסקיים, וחיבור ראוטרים לרשת הארגונית.",
+ ex:"סניף חדש לא מתחבר למטה. בודקים בפיירוולים ש־UDP 500 פתוח לשני הכיוונים — בלי זה המנהרה לא תקום בכלל.",
+ sec:"החוזק תלוי במפתח המשותף ובאלגוריתמים. מפתח חלש כמו «123456» הופך את כל ההצפנה להצגה. משתמשים במפתח ארוך או בתעודות."},
+{p:514,n:"שליחת לוגים",en:"Syslog",proto:"UDP",cat:"infra",must:false,
+ short:"ציוד שולח את יומן האירועים שלו לשרת מרכזי.",
+ what:"Syslog הוא הדרך הסטנדרטית שבה ראוטרים, פיירוולים ושרתים שולחים הודעות יומן לשרת לוגים מרכזי אחד.",
+ use:"תחקור תקלות ואירועי אבטחה: כל הציוד מדווח למקום אחד, ואפשר לחפש מה קרה ומתי.",
+ ex:"אחרי נפילת רשת קצרה, נכנסים לשרת הלוגים ורואים בדיוק איזה סוויץ' אתחל את עצמו ובאיזו שעה.",
+ sec:"Syslog ב־UDP לא מאומת ולא מוצפן — אפשר לזייף הודעות או להציף. ברשתות רגישות עוברים לגרסה מוצפנת ב־TCP/TLS."},
+{p:587,n:"שליחת מייל ממשתמש",en:"SMTP Submission",proto:"TCP",cat:"mail",must:true,
+ short:"הפורט הנכון לשליחת מייל מתוכנת הדואר.",
+ what:"587 נועד למשתמשים ששולחים מייל מהתוכנה שלהם לשרת של הספק, עם הזדהות והצפנה (STARTTLS). זה האח המסודר של פורט 25.",
+ use:"הגדרת חשבון מייל בכל תוכנה או טלפון: שרת יוצא, פורט 587, הצפנת TLS, שם משתמש וסיסמה.",
+ ex:"במלון בחו״ל המייל לא יוצא — הרשת חוסמת 25. מי שמוגדר על 587 שולח בלי בעיה, כי הפורט הזה כמעט תמיד פתוח.",
+ sec:"חובה הזדהות והצפנה. שרת שמקבל שליחה ב־587 בלי סיסמה יהפוך מהר למקור ספאם וייחסם."},
+{p:636,n:"ספריית משתמשים מוצפנת",en:"LDAPS",proto:"TCP",cat:"vpn",must:false,
+ short:"LDAP עם הצפנת TLS — הגרסה הבטוחה.",
+ what:"LDAPS הוא אותו LDAP של פורט 389, אבל עטוף בהצפנה. שאילתות על משתמשים וסיסמאות עוברות מוגנות.",
+ use:"חיבור מערכות חיצוניות ל־Active Directory: VPN, פורטלים, אפליקציות ענן שמאמתות מול הדומיין.",
+ ex:"מחברים מערכת VPN חדשה לדומיין הארגוני ב־LDAPS. עובדים מתחברים עם סיסמת Windows הרגילה, והכול מוצפן.",
+ sec:"בודקים שהתעודה תקפה ושהמערכת באמת מאמתת אותה. LDAPS בלי אימות תעודה הוא הצפנה בלי ביטחון."},
+{p:993,n:"מייל מסונכרן מוצפן",en:"IMAPS",proto:"TCP",cat:"mail",must:true,
+ short:"IMAP עם הצפנה — ככה מגדירים מייל היום.",
+ what:"993 הוא IMAP בתוך TLS: המייל מסונכרן בין מכשירים, והסיסמה וההודעות מוצפנות בדרך לשרת.",
+ use:"ההגדרה הסטנדרטית של שרת נכנס בכל תוכנת מייל מודרנית.",
+ ex:"מגדירים ללקוח מייל בטלפון: שרת נכנס, פורט 993, SSL. אם מישהו שם 143 בלי הצפנה — מתקנים במקום.",
+ sec:"זו ברירת המחדל הנכונה. אם ספק מייל לא תומך ב־993, זה סימן רע לגבי הרצינות שלו באבטחה."},
+{p:995,n:"קבלת מייל מוצפנת",en:"POP3S",proto:"TCP",cat:"mail",must:false,
+ short:"POP3 עם הצפנה, למי שעדיין מוריד מייל מקומית.",
+ what:"995 הוא POP3 עטוף ב־TLS. ההודעות יורדות למחשב כמו ב־110, אבל החיבור עצמו מוצפן.",
+ use:"חשבונות ותיקים שעובדים בשיטת ההורדה, אבל עם הגנה על הסיסמה והתוכן.",
+ ex:"משרד קטן עם תוכנת מייל ישנה מוגדר על POP3. מעבירים אותו מ־110 ל־995 כדי שהסיסמה לא תעבור גלויה.",
+ sec:"ההצפנה פותרת את בעיית הגלוי, אבל המייל עדיין חי במכשיר אחד. לרוב המשתמשים IMAPS עדיף."},
+{p:1194,n:"VPN פתוח ופופולרי",en:"OpenVPN",proto:"UDP / TCP",cat:"vpn",must:true,
+ short:"הפורט הרשמי של OpenVPN — VPN בקוד פתוח.",
+ what:"OpenVPN הוא פתרון VPN פופולרי בקוד פתוח. ברירת המחדל שלו היא UDP בפורט 1194, אבל אפשר להריץ אותו כמעט על כל פורט, כולל 443.",
+ use:"עבודה מהבית, חיבור סניפים, גישה מאובטחת לשרתים, וראוטרים ביתיים עם שרת VPN מובנה.",
+ ex:"עובד מהבית לא מתחבר ל־VPN של המשרד. בודקים שהראוטר בבית לא חוסם UDP 1194, או מעבירים את השרת ל־TCP 443 שעובר כמעט הכול.",
+ sec:"האבטחה טובה כשמוגדר נכון עם תעודות. מעדכנים גרסאות, ולא משתמשים במפתח סטטי משותף לכל המשתמשים."},
+{p:1433,n:"מסד נתונים של מיקרוסופט",en:"MS SQL Server",proto:"TCP",cat:"data",must:false,
+ short:"הפורט של SQL Server — הלב של הרבה מערכות ארגוניות.",
+ what:"1433 הוא הפורט שבו תוכנות מתחברות למסד הנתונים Microsoft SQL Server כדי לקרוא ולכתוב מידע.",
+ use:"מערכות ERP, הנהלת חשבונות, CRM ותוכנות ארגוניות ששומרות את הנתונים ב־SQL Server.",
+ ex:"התוכנה במשרד מציגה «לא ניתן להתחבר לשרת». בודקים אם שירות ה־SQL רץ ואם הפיירוול בשרת מאפשר 1433 מהרשת הפנימית.",
+ sec:"מסד נתונים חשוף לאינטרנט הוא אסון שמחכה לקרות. 1433 נשאר בתוך הרשת הפנימית בלבד, עם סיסמאות חזקות לחשבונות המסד."},
+{p:1723,n:"VPN ישן",en:"PPTP",proto:"TCP",cat:"vpn",must:false,
+ short:"פרוטוקול VPN ותיק שכבר לא נחשב בטוח.",
+ what:"PPTP היה אחד מפתרונות ה־VPN הראשונים והפשוטים. פורט 1723 מקים את החיבור, והנתונים עוברים בערוץ נפרד (GRE).",
+ use:"ציוד ישן ומערכות לגאסי שעדיין תלויות בו. במערכות חדשות לא בוחרים בו.",
+ ex:"לקוח עם ראוטר ישן מתחבר ב־PPTP כי «זה מה שעבד תמיד». ממליצים לשדרג ל־OpenVPN או IPsec ולהחליף ציוד אם צריך.",
+ sec:"ההצפנה של PPTP נשברה מזמן ואפשר לפצח סיסמאות. לא משתמשים בו למידע רגיש, וסוגרים 1723 כשאפשר."},
+{p:1812,n:"אימות מרכזי",en:"RADIUS",proto:"UDP",cat:"vpn",must:false,
+ short:"השומר שמחליט מי נכנס לרשת ול־Wi-Fi הארגוני.",
+ what:"RADIUS הוא שרת האימות המרכזי: כשמישהו מתחבר ל־Wi-Fi ארגוני או ל־VPN, הציוד שואל את שרת ה־RADIUS «המשתמש הזה בסדר?» ומקבל כן או לא.",
+ use:"Wi-Fi ארגוני עם שם משתמש וסיסמה אישיים (WPA2/WPA3-Enterprise), VPN, והתחברות לניהול ציוד רשת.",
+ ex:"במשרד כל עובד מתחבר ל־Wi-Fi עם המשתמש שלו מהדומיין, בלי סיסמה משותפת אחת לכולם. מאחורי הקלעים זה RADIUS בפורט 1812.",
+ sec:"הסוד המשותף בין הציוד לשרת חייב להיות ארוך וחזק. RADIUS רגיל לא מצפין הכול — משאירים אותו ברשת פנימית מוגנת."},
+{p:3306,n:"מסד נתונים פופולרי",en:"MySQL / MariaDB",proto:"TCP",cat:"data",must:false,
+ short:"הפורט של MySQL — מאחורי אינספור אתרים.",
+ what:"3306 הוא הפורט שבו אפליקציות מתחברות למסד הנתונים MySQL או MariaDB, הנפוצים מאוד באתרי אינטרנט.",
+ use:"אתרי WordPress, חנויות מקוונות ומערכות ווב ששומרות משתמשים, מוצרים והזמנות במסד.",
+ ex:"אתר מציג «Error establishing a database connection». בודקים אם MySQL רץ ואם הוא מקשיב ב־3306, לפני שמאשימים את האתר עצמו.",
+ sec:"3306 פתוח לאינטרנט מושך התקפות ניחוש סיסמאות בלי הפסקה. מגבילים לגישה מקומית או לכתובות מוכרות בלבד."},
+{p:3389,n:"שולחן עבודה מרוחק",en:"RDP",proto:"TCP / UDP",cat:"remote",must:true,
+ short:"המסך של Windows מרחוק — כאילו יושבים מול המחשב.",
+ what:"RDP מעביר את שולחן העבודה של Windows למחשב אחר: רואים את המסך, מזיזים עכבר ומקלידים, כאילו נמצאים פיזית ליד המכונה.",
+ use:"עבודה מהבית על מחשב משרדי, ניהול שרתי Windows, ותמיכה טכנית מרחוק.",
+ ex:"עובדת מהבית מתחברת למחשב שלה במשרד דרך RDP ועובדת על התוכנות המקומיות כאילו היא שם.",
+ sec:"3389 פתוח לאינטרנט הוא מהמטרות האהובות על תוקפי כופר. נכנסים רק דרך VPN, מפעילים אימות חזק, וחוסמים ניסיונות חוזרים."},
+{p:4500,n:"VPN מאחורי NAT",en:"IPsec NAT-T",proto:"UDP",cat:"vpn",must:false,
+ short:"עוזר ל־IPsec לעבור דרך ראוטרים ביתיים.",
+ what:"IPsec רגיל מתקשה לעבור דרך NAT (התרגום שהראוטר הביתי עושה לכתובות). פורט 4500 עוטף את התנועה ב־UDP כדי שתעבור חלק.",
+ use:"חיבור VPN מהבית או ממלון לרשת הארגונית, וחיבור סניפים שנמצאים מאחורי ראוטר של ספק.",
+ ex:"ה־VPN עובד מהמשרד אבל לא מהבית של העובד. פותחים UDP 4500 (ו־500) בראוטר, והמנהרה קמה מיד.",
+ sec:"אותן הערות כמו IPsec: מפתח חזק או תעודות. הפורט עצמו לא מחליש את ההצפנה, הוא רק עוזר לה לעבור."},
+{p:5060,n:"שיחות טלפון באינטרנט",en:"SIP",proto:"UDP / TCP",cat:"voice",must:true,
+ short:"מקים שיחות VoIP — הטלפוניה של העידן החדש.",
+ what:"SIP הוא הפרוטוקול שמקים, מנהל ומסיים שיחות טלפון על גבי האינטרנט (VoIP). הוא מטפל ב«צלצול» ובתיאום, והקול עצמו עובר בערוץ נפרד (RTP).",
+ use:"מרכזיות IP במשרדים, טלפוני IP, שירותי טלפוניה בענן וחיבור סניפים טלפונית.",
+ ex:"טלפון במשרד מציג «לא רשום». בודקים אם המרכזייה עונה ב־5060, אם אין חסימה בפיירוול, ואם ה־SIP ALG בראוטר לא משבש את הרישום.",
+ sec:"5060 חשוף מושך סריקות וניסיונות לגנוב שיחות על חשבונכם. מגבילים לכתובות הספק, סיסמאות חזקות לשלוחות, ומעקב אחרי חיובים חריגים."},
+{p:5900,n:"שליטה במסך מרחוק",en:"VNC",proto:"TCP",cat:"remote",must:false,
+ short:"רואים ושולטים במסך של מחשב אחר, בכל מערכת הפעלה.",
+ what:"VNC מעביר מסך, עכבר ומקלדת בין מחשבים, בדומה ל־RDP אבל חוצה פלטפורמות: Windows, לינוקס ומק מדברים באותה שפה.",
+ use:"תמיכה טכנית, ניהול שרתים עם ממשק גרפי, ושליטה במחשבי מעבדה וציוד תעשייתי.",
+ ex:"טכנאי מתחבר ב־VNC למחשב בקופה של חנות, רואה בדיוק את השגיאה שהמוכר רואה, ומתקן בלי להגיע פיזית.",
+ sec:"VNC בסיסי חלש באבטחה ולעיתים בלי הצפנה. מריצים אותו רק בתוך VPN או דרך מנהרת SSH, אף פעם לא חשוף לאינטרנט."},
+{p:8080,n:"אתרים — פורט חלופי",en:"HTTP-Alt",proto:"TCP",cat:"web",must:false,
+ short:"האח החלופי של 80 — שרתי פיתוח וממשקי ניהול.",
+ what:"8080 הוא הפורט החלופי המקובל ל־HTTP כש־80 תפוס או כשלא רוצים אתר «רשמי»: שרתי פיתוח, ממשקי ניהול ופרוקסים.",
+ use:"סביבות פיתוח ובדיקות, ממשק ניהול של מערכות, שרתים פנימיים ומכשירים עם ממשק ווב נוסף.",
+ ex:"מפתח מריץ אתר בבדיקה על localhost:8080 כדי לא להתנגש עם האתר האמיתי שרץ על 80 באותו שרת.",
+ sec:"ממשק ניהול על 8080 חשוף לאינטרנט הוא מטרה קלה. סיסמה חזקה, הגבלת כתובות, ועדיף HTTPS או VPN."}
+];
+
+var grid = document.getElementById('grid');
+var chipsEl = document.getElementById('chips');
+var searchEl = document.getElementById('search');
+var countEl = document.getElementById('count');
+var emptyEl = document.getElementById('empty');
+var activeCat = 'all';
+var visible = PORTS.slice();
+var currentIdx = -1;
+
+document.getElementById('statCount').textContent = PORTS.length;
+
+/* chips */
+var chipDefs = [{id:'all',label:'כל הפורטים'},{id:'must',label:'חובה להכיר'}];
+Object.keys(CATS).forEach(function(k){ chipDefs.push({id:k,label:CATS[k]}); });
+chipDefs.forEach(function(c){
+  var b = document.createElement('button');
+  b.className = 'chip' + (c.id==='all' ? ' on' : '');
+  b.textContent = c.label;
+  b.dataset.cat = c.id;
+  b.addEventListener('click', function(){
+    activeCat = c.id;
+    chipsEl.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x.dataset.cat===c.id); });
+    render();
+  });
+  chipsEl.appendChild(b);
+});
+
+function matches(p, q){
+  if (activeCat === 'must' && !p.must) return false;
+  if (activeCat !== 'all' && activeCat !== 'must' && p.cat !== activeCat) return false;
+  if (!q) return true;
+  q = q.trim().toLowerCase();
+  if (!q) return true;
+  return String(p.p).indexOf(q) === 0
+      || p.en.toLowerCase().indexOf(q) !== -1
+      || p.n.indexOf(q) !== -1
+      || CATS[p.cat].indexOf(q) !== -1
+      || p.short.indexOf(q) !== -1;
+}
+
+function render(){
+  var q = searchEl.value;
+  visible = PORTS.filter(function(p){ return matches(p,q); });
+  grid.innerHTML = '';
+  visible.forEach(function(p, i){
+    var card = document.createElement('button');
+    card.className = 'card';
+    card.setAttribute('aria-label', 'פורט ' + p.p + ' — ' + p.n);
+    card.innerHTML =
+      '<div class="card-top"><div class="port-num">' + p.p + '</div>' +
+      '<div class="badges"><span class="badge proto">' + p.proto + '</span>' +
+      (p.must ? '<span class="badge must">חובה להכיר</span>' : '') + '</div></div>' +
+      '<h3>' + p.n + ' <span class="en">' + p.en + '</span></h3>' +
+      '<div class="cat">' + CATS[p.cat] + '</div>' +
+      '<p>' + p.short + '</p>' +
+      '<div class="more">להסבר המלא <span aria-hidden="true">←</span></div>';
+    card.addEventListener('click', function(){ openSheet(i); });
+    grid.appendChild(card);
+  });
+  emptyEl.hidden = visible.length > 0;
+  countEl.textContent = visible.length === PORTS.length
+    ? 'מציג את כל ' + PORTS.length + ' הפורטים — לחצו על פורט להסבר'
+    : 'נמצאו ' + visible.length + ' פורטים';
+}
+searchEl.addEventListener('input', render);
+
+/* detail sheet */
+var sheet = document.getElementById('sheet');
+var backdrop = document.getElementById('backdrop');
+var prevBtn = document.getElementById('prevBtn');
+var nextBtn = document.getElementById('nextBtn');
+
+function rangeLabel(p){
+  if (p <= 1023) return 'טווח מוכר · 0–1,023';
+  if (p <= 49151) return 'טווח רשום · 1,024–49,151';
+  return 'טווח דינמי · 49,152–65,535';
+}
+
+function fillSheet(i){
+  var p = visible[i];
+  currentIdx = i;
+  document.getElementById('sheetNum').textContent = p.p;
+  document.getElementById('sheetTitle').innerHTML = p.n + ' <span class="en">' + p.en + '</span>';
+  document.getElementById('sheetSub').textContent = p.short;
+  document.getElementById('sheetMeta').innerHTML =
+    '<span class="badge proto">' + p.proto + '</span>' +
+    '<span class="badge">' + CATS[p.cat] + '</span>' +
+    '<span class="badge">' + rangeLabel(p.p) + '</span>' +
+    (p.must ? '<span class="badge must">חובה להכיר</span>' : '');
+  document.getElementById('sheetWhat').textContent = p.what;
+  document.getElementById('sheetUse').textContent = p.use;
+  document.getElementById('sheetEx').textContent = p.ex;
+  document.getElementById('sheetSec').textContent = p.sec;
+  var prev = visible[i-1], next = visible[i+1];
+  prevBtn.disabled = !prev;
+  nextBtn.disabled = !next;
+  prevBtn.innerHTML = prev ? '→ הקודם · <span class="mono">' + prev.p + '</span> ' + prev.en : 'אין קודם';
+  nextBtn.innerHTML = next ? 'הבא · <span class="mono">' + next.p + '</span> ' + next.en + ' ←' : 'אין הבא';
+  sheet.scrollTop = 0;
+}
+function openSheet(i){
+  fillSheet(i);
+  sheet.hidden = false;
+  requestAnimationFrame(function(){
+    backdrop.classList.add('open');
+    sheet.classList.add('open');
+  });
+  document.body.style.overflow = 'hidden';
+  document.getElementById('closeBtn').focus({preventScroll:true});
+}
+function closeSheet(){
+  backdrop.classList.remove('open');
+  sheet.classList.remove('open');
+  document.body.style.overflow = '';
+  setTimeout(function(){ sheet.hidden = true; }, 300);
+}
+document.getElementById('closeBtn').addEventListener('click', closeSheet);
+backdrop.addEventListener('click', closeSheet);
+document.addEventListener('keydown', function(e){
+  if (sheet.hidden) return;
+  if (e.key === 'Escape') closeSheet();
+  if (e.key === 'ArrowLeft' && currentIdx < visible.length-1) fillSheet(currentIdx+1);
+  if (e.key === 'ArrowRight' && currentIdx > 0) fillSheet(currentIdx-1);
+});
+prevBtn.addEventListener('click', function(){ if (currentIdx > 0) fillSheet(currentIdx-1); });
+nextBtn.addEventListener('click', function(){ if (currentIdx < visible.length-1) fillSheet(currentIdx+1); });
+
+render();
+</script>
+</body>
+</html>
