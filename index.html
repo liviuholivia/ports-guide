@@ -117,7 +117,7 @@
   .port-num{ font-family:"JetBrains Mono",monospace; direction:ltr; font-size:2rem; font-weight:800; line-height:1;
     background:linear-gradient(90deg,var(--cyan),var(--teal)); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .badges{ display:flex; flex-direction:column; align-items:flex-end; gap:5px; min-width:0; }
-  .badge{ font-size:.72rem; font-weight:700; padding:3px 9px; border-radius:99px; border:1px solid var(--line); color:var(--muted); white-space:normal; overflow-wrap:anywhere; text-align:center; }
+  .badge{ font-size:.82rem; font-weight:700; padding:3px 9px; border-radius:99px; border:1px solid var(--line); color:var(--muted); white-space:normal; overflow-wrap:anywhere; text-align:center; }
   .badge.proto{ font-family:"JetBrains Mono",monospace; direction:ltr; color:var(--cyan); border-color:rgba(56,189,248,.4); }
   .badge.must{ color:#0a1d33; background:var(--amber); border-color:var(--amber); }
   .card h3{ margin:12px 0 2px; font-size:1.12rem; font-weight:800; overflow-wrap:break-word; }
@@ -158,14 +158,14 @@
   .meta{ display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 4px; }
   .meta .badge{ font-size:.85rem; padding:6px 13px; }
   .sec{ margin-top:20px; }
-  .sec h4{ margin:0 0 6px; font-size:.95rem; font-weight:800; color:var(--teal); display:flex; align-items:center; gap:8px; }
-  .sec h4::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .sec h3{ margin:0 0 6px; font-size:.95rem; font-weight:800; color:var(--teal); display:flex; align-items:center; gap:8px; }
+  .sec h3::after{ content:""; flex:1; height:1px; background:var(--line); }
   .sec p{ margin:0; color:#d7e9f5; line-height:1.75; font-size:1.02rem; }
   .sec.warn{ background:rgba(251,191,36,.07); border:1px solid rgba(251,191,36,.28); border-radius:14px; padding:14px 16px; }
-  .sec.warn h4{ color:var(--amber); }
-  .sec.warn h4::after{ display:none; }
+  .sec.warn h3{ color:var(--amber); }
+  .sec.warn h3::after{ display:none; }
   .sec.field{ background:rgba(45,212,191,.06); border:1px solid rgba(45,212,191,.22); border-radius:14px; padding:14px 16px; }
-  .sec.field h4::after{ display:none; }
+  .sec.field h3::after{ display:none; }
   .nav-row{ display:flex; gap:10px; margin-top:26px; }
   .nav-btn{ flex:1; min-width:0; overflow-wrap:break-word; min-height:52px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.03);
     color:var(--ink); font-family:inherit; font-size:.98rem; font-weight:700; cursor:pointer; padding:10px 12px; }
@@ -184,13 +184,13 @@
     .port-num{ font-size:1.55rem; }
     .card h3{ font-size:1rem; }
     .card p{ font-size:.88rem; }
-    .badge{ font-size:.65rem; padding:2px 7px; }
+    .badge{ font-size:.8rem; padding:2px 7px; }
     .stat{ min-width:calc(33% - 8px); flex:1; padding:10px 12px; }
     .stat .num{ font-size:1.15rem; }
   }
   @media (max-width:380px){ .grid{ grid-template-columns:1fr; } }
   .badge.detailed{ color:var(--teal); border-color:rgba(45,212,191,.45); }
-  .chip-count{ font-family:"JetBrains Mono",monospace; direction:ltr; unicode-bidi:isolate; font-size:.8em; color:var(--faint); }
+  .chip-count{ font-family:"JetBrains Mono",monospace; direction:ltr; unicode-bidi:isolate; font-size:.88em; color:var(--faint); }
   .chip.on .chip-count{ color:var(--teal); }
   .more-row{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding:14px 0 6px; }
   .more-btn{ min-height:52px; padding:12px 26px; border-radius:14px; border:1px solid var(--teal);
@@ -201,8 +201,8 @@
   .more-btn.ghost:hover{ color:var(--ink); border-color:var(--line2); }
   button:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
   .sec.official{ background:rgba(56,189,248,.05); border:1px solid rgba(56,189,248,.2); border-radius:14px; padding:14px 16px; }
-  .sec.official h4{ color:var(--cyan); }
-  .sec.official h4::after{ display:none; }
+  .sec.official h3{ color:var(--cyan); }
+  .sec.official h3::after{ display:none; }
   .sec.official p{ font-size:.98rem; }
   .copy-btn{ width:100%; min-height:50px; margin-top:22px; border-radius:14px; border:1px solid var(--line);
     background:rgba(255,255,255,.03); color:var(--ink); font-family:inherit; font-size:.98rem; font-weight:700; cursor:pointer; }
@@ -216,7 +216,7 @@
     .port-num, h1 .grad{ background:none; color:#111; }
     .sec p{ color:#111; }
     .kicker, .card .cat, .stat .lbl, .sheet .sub, .empty, footer{ color:#333; }
-    .stat .num, .range .rnum, .card h3 .en, .sheet h2 .en, .sec h4, .card .more{ color:#111; }
+    .stat .num, .range .rnum, .card h3 .en, .sheet h2 .en, .sec h3, .card .more{ color:#111; }
     .badge{ color:#333; border-color:#bbb; background:#fff; }
     .badge.proto, .badge.detailed{ color:#111; border-color:#999; }
     .sec.warn, .sec.field, .sec.official{ background:#fff; border-color:#bbb; }
@@ -285,8 +285,8 @@
   <p class="count" id="count" aria-live="polite"></p>
   <main class="grid" id="grid"></main>
   <div class="more-row" id="moreRow" hidden>
-    <button class="more-btn" id="moreBtn" type="button"></button>
-    <button class="more-btn ghost" id="allBtn" type="button"></button>
+    <button class="more-btn" id="moreBtn" type="button">הצג עוד פורטים</button>
+    <button class="more-btn ghost" id="allBtn" type="button">הצג את כל התוצאות</button>
   </div>
   <div class="empty" id="empty" hidden>
     לא נמצא פורט כזה במדריך.<br>
@@ -306,21 +306,21 @@
   <div class="sheet-head">
     <div>
       <div class="port-num" id="sheetNum"></div>
-      <h2 id="sheetTitle"></h2>
+      <h2 id="sheetTitle">פרטי פורט</h2>
       <div class="sub" id="sheetSub" dir="auto"></div>
     </div>
     <button class="close" id="closeBtn" aria-label="סגירה">✕</button>
   </div>
   <div class="meta" id="sheetMeta"></div>
-  <div class="sec"><h4>מה זה?</h4><p id="sheetWhat"></p></div>
-  <div class="sec"><h4>למה משתמשים בזה?</h4><p id="sheetUse"></p></div>
-  <div class="sec field"><h4>דוגמה מהשטח</h4><p id="sheetEx"></p></div>
-  <div class="sec warn"><h4>הערת אבטחה</h4><p id="sheetSec"></p></div>
-  <div class="sec official"><h4>הרישום הרשמי (IANA)</h4><p id="sheetOfficial"></p></div>
+  <div class="sec"><h3>מה זה?</h3><p id="sheetWhat"></p></div>
+  <div class="sec"><h3>למה משתמשים בזה?</h3><p id="sheetUse"></p></div>
+  <div class="sec field"><h3>דוגמה מהשטח</h3><p id="sheetEx"></p></div>
+  <div class="sec warn"><h3>הערת אבטחה</h3><p id="sheetSec"></p></div>
+  <div class="sec official"><h3>הרישום הרשמי (IANA)</h3><p id="sheetOfficial"></p></div>
   <button class="copy-btn" id="copyBtn" type="button">העתקת פרטי הפורט</button>
   <div class="nav-row">
-    <button class="nav-btn" id="prevBtn"></button>
-    <button class="nav-btn" id="nextBtn"></button>
+    <button class="nav-btn" id="prevBtn">הקודם</button>
+    <button class="nav-btn" id="nextBtn">הבא</button>
   </div>
 </section>
 
